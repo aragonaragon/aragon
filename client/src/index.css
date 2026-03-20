@@ -1,0 +1,467 @@
+/* =============================================================
+   ARAGON PANDORA BOX — Void Alchemy Design System
+   Design Movement: Dark Fantasy Alchemy / Arcane Laboratory
+   Core: Deep void darkness + warm alchemical gold
+   Typography: Playfair Display (EN headings) + Source Serif 4 (EN body) + Scheherazade New (AR)
+   ============================================================= */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-dim: var(--gold-dim);
+  --color-ember: var(--ember);
+  --color-void: var(--void);
+}
+
+:root {
+  /* Void Alchemy Dark Theme — always dark */
+  --radius: 0.5rem;
+
+  /* Core palette */
+  --gold: oklch(0.72 0.15 75);
+  --gold-dim: oklch(0.58 0.12 75);
+  --gold-bright: oklch(0.82 0.18 78);
+  --ember: oklch(0.55 0.18 35);
+  --void: oklch(0.06 0.015 285);
+  --void-mid: oklch(0.10 0.018 285);
+  --void-surface: oklch(0.13 0.016 285);
+  --void-elevated: oklch(0.16 0.014 285);
+  --cream: oklch(0.92 0.02 85);
+  --cream-dim: oklch(0.72 0.015 85);
+
+  /* Semantic tokens */
+  --background: oklch(0.07 0.016 285);
+  --foreground: oklch(0.92 0.02 85);
+  --card: oklch(0.11 0.016 285);
+  --card-foreground: oklch(0.92 0.02 85);
+  --popover: oklch(0.13 0.016 285);
+  --popover-foreground: oklch(0.92 0.02 85);
+  --primary: oklch(0.72 0.15 75);
+  --primary-foreground: oklch(0.07 0.016 285);
+  --secondary: oklch(0.16 0.014 285);
+  --secondary-foreground: oklch(0.82 0.02 85);
+  --muted: oklch(0.14 0.012 285);
+  --muted-foreground: oklch(0.60 0.015 85);
+  --accent: oklch(0.55 0.18 35);
+  --accent-foreground: oklch(0.95 0.01 85);
+  --destructive: oklch(0.60 0.22 25);
+  --destructive-foreground: oklch(0.95 0.01 85);
+  --border: oklch(0.72 0.15 75 / 0.18);
+  --input: oklch(0.72 0.15 75 / 0.12);
+  --ring: oklch(0.72 0.15 75 / 0.5);
+
+  /* Sidebar */
+  --sidebar: oklch(0.09 0.016 285);
+  --sidebar-foreground: oklch(0.92 0.02 85);
+  --sidebar-primary: oklch(0.72 0.15 75);
+  --sidebar-primary-foreground: oklch(0.07 0.016 285);
+  --sidebar-accent: oklch(0.16 0.014 285);
+  --sidebar-accent-foreground: oklch(0.82 0.02 85);
+  --sidebar-border: oklch(0.72 0.15 75 / 0.15);
+  --sidebar-ring: oklch(0.72 0.15 75 / 0.5);
+
+  /* Charts */
+  --chart-1: oklch(0.72 0.15 75);
+  --chart-2: oklch(0.55 0.18 35);
+  --chart-3: oklch(0.65 0.14 60);
+  --chart-4: oklch(0.45 0.12 285);
+  --chart-5: oklch(0.60 0.10 150);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Source Serif 4', 'Scheherazade New', Georgia, serif;
+    background-color: oklch(0.07 0.016 285);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, oklch(0.72 0.15 75 / 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, oklch(0.55 0.18 35 / 0.04) 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 100%, oklch(0.45 0.12 285 / 0.05) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  /* RTL support */
+  [dir="rtl"] {
+    font-family: 'Scheherazade New', 'Source Serif 4', Georgia, serif;
+    text-align: right;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', 'Scheherazade New', Georgia, serif;
+    font-weight: 700;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] h5,
+  [dir="rtl"] h6 {
+    font-family: 'Scheherazade New', 'Playfair Display', Georgia, serif;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Gold shimmer border */
+  .gold-border {
+    border: 1px solid oklch(0.72 0.15 75 / 0.3);
+    box-shadow: 0 0 0 1px oklch(0.72 0.15 75 / 0.05) inset;
+  }
+
+  .gold-border:hover {
+    border-color: oklch(0.72 0.15 75 / 0.6);
+    box-shadow: 0 0 20px oklch(0.72 0.15 75 / 0.15), 0 0 0 1px oklch(0.72 0.15 75 / 0.1) inset;
+  }
+
+  /* Mystical card */
+  .mystical-card {
+    background: oklch(0.11 0.016 285 / 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.72 0.15 75 / 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mystical-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.72 0.15 75 / 0.6), transparent);
+  }
+
+  .mystical-card:hover {
+    border-color: oklch(0.72 0.15 75 / 0.45);
+    box-shadow: 0 8px 40px oklch(0.72 0.15 75 / 0.12), 0 2px 8px oklch(0 0 0 / 0.5);
+    transform: translateY(-2px);
+  }
+
+  /* Gold text gradient */
+  .gold-text {
+    background: linear-gradient(135deg, oklch(0.82 0.18 78), oklch(0.65 0.14 68));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Section divider */
+  .arcane-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.72 0.15 75 / 0.5), transparent);
+    position: relative;
+  }
+
+  .arcane-divider::before {
+    content: '✦';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: oklch(0.72 0.15 75);
+    background: oklch(0.07 0.016 285);
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  /* Star rating */
+  .star-filled {
+    color: oklch(0.72 0.15 75);
+    filter: drop-shadow(0 0 4px oklch(0.72 0.15 75 / 0.5));
+  }
+
+  .star-empty {
+    color: oklch(0.30 0.01 285);
+  }
+
+  /* Glow button */
+  .glow-btn {
+    background: linear-gradient(135deg, oklch(0.72 0.15 75), oklch(0.62 0.14 68));
+    color: oklch(0.07 0.016 285);
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px oklch(0.72 0.15 75 / 0.3);
+  }
+
+  .glow-btn:hover {
+    box-shadow: 0 6px 30px oklch(0.72 0.15 75 / 0.5);
+    transform: translateY(-1px);
+  }
+
+  /* Nav glow */
+  .nav-link-active {
+    color: oklch(0.82 0.18 78);
+    text-shadow: 0 0 12px oklch(0.72 0.15 75 / 0.6);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: oklch(0.09 0.016 285);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.72 0.15 75 / 0.4);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.72 0.15 75 / 0.7);
+  }
+
+  /* Particle animation */
+  @keyframes float-particle {
+    0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+    25% { transform: translateY(-20px) translateX(10px); opacity: 0.7; }
+    50% { transform: translateY(-10px) translateX(-5px); opacity: 0.5; }
+    75% { transform: translateY(-30px) translateX(8px); opacity: 0.8; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 10px oklch(0.72 0.15 75 / 0.3); }
+    50% { box-shadow: 0 0 25px oklch(0.72 0.15 75 / 0.6); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  /* Badge styles */
+  .genre-badge {
+    background: oklch(0.72 0.15 75 / 0.15);
+    border: 1px solid oklch(0.72 0.15 75 / 0.35);
+    color: oklch(0.82 0.15 78);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* Glass panel */
+  .glass-panel {
+    background: oklch(0.10 0.016 285 / 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid oklch(0.72 0.15 75 / 0.15);
+  }
+
+  /* Ornamental heading */
+  .ornate-heading {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  [dir="rtl"] .ornate-heading {
+    font-family: 'Scheherazade New', serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* RTL flip for icons */
+  [dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  /* Novel reader */
+  .novel-text {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: oklch(0.88 0.015 85);
+  }
+
+  [dir="rtl"] .novel-text {
+    font-family: 'Scheherazade New', Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 2.1;
+  }
+
+  /* Admin panel */
+  .admin-input {
+    background: oklch(0.13 0.016 285);
+    border: 1px solid oklch(0.72 0.15 75 / 0.25);
+    color: oklch(0.92 0.02 85);
+    transition: border-color 0.2s;
+  }
+
+  .admin-input:focus {
+    border-color: oklch(0.72 0.15 75 / 0.6);
+    outline: none;
+    box-shadow: 0 0 0 3px oklch(0.72 0.15 75 / 0.1);
+  }
+
+  /* محرر النصوص */
+  .doc-editor:focus {
+    outline: none;
+  }
+
+  .doc-editor p {
+    margin-bottom: 1.2em;
+  }
+
+  .doc-editor h2 {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: oklch(0.82 0.18 78);
+    margin-top: 1.5em;
+    margin-bottom: 0.6em;
+  }
+
+  .doc-editor hr {
+    border: none;
+    border-top: 1px solid oklch(0.72 0.15 75 / 0.3);
+    margin: 2em 0;
+  }
+
+  .doc-editor strong { font-weight: 700; color: oklch(0.92 0.02 85); }
+  .doc-editor em { font-style: italic; color: oklch(0.80 0.015 85); }
+  .doc-editor u { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* عرض محتوى الرواية (HTML) */
+  .novel-html p {
+    margin-bottom: 1.2em;
+  }
+
+  .novel-html h2 {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: oklch(0.82 0.18 78);
+    margin-top: 1.8em;
+    margin-bottom: 0.6em;
+  }
+
+  .novel-html hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.72 0.15 75 / 0.4), transparent);
+    margin: 2em 0;
+  }
+
+  .novel-html strong { font-weight: 700; }
+  .novel-html em { font-style: italic; color: oklch(0.80 0.015 85); }
+  .novel-html u { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Score ring */
+  .score-ring {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid oklch(0.72 0.15 75 / 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: oklch(0.82 0.18 78);
+    background: oklch(0.72 0.15 75 / 0.08);
+    box-shadow: 0 0 12px oklch(0.72 0.15 75 / 0.2);
+  }
+}

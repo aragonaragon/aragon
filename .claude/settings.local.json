@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\")",
+      "Bash(ls \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)/client/src\")",
+      "Bash(ls \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)/client/src/pages\")",
+      "Bash(cat \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)/package.json\")",
+      "Bash(npx tsc:*)",
+      "Bash(npx vite:*)",
+      "Bash(find \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\" -type f -name \"*.json\" -o -name \"*.ts\" -o -name \".env*\")",
+      "Bash(ls -la \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\")",
+      "Bash(ls -la \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\server\")",
+      "Bash(ls -la \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\shared\")",
+      "Bash(find \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\" -maxdepth 1 -name \".env*\" -type f)",
+      "Bash(find \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\client\" -type f -name \"*.tsx\" -o -name \"*.ts\")",
+      "Bash(ls -la \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\client\\\\src\")",
+      "Bash(ls -la \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\client\\\\src\\\\components\")",
+      "Bash(find \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\client\\\\src\\\\pages\" -type f)",
+      "Bash(ls -la \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\client\\\\src\\\\contexts\")",
+      "Bash(find \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\" -maxdepth 2 -type f \\\\\\( -name \".env*\" -o -name \"*.config.*\" -o -name \"tsconfig*\" \\\\\\) ! -path \"*/node_modules/*\")",
+      "Bash(find \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\" -type d ! -path \"*/node_modules/*\" ! -path \"*/.claude/*\" ! -path \"*/dist/*\")",
+      "Bash(wc -l \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\client\\\\src\\\\hooks\\\\useStore.ts\" \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\client\\\\src\\\\pages\\\\Admin.tsx\" \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\server\\\\index.ts\")",
+      "Bash(find \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\client\\\\src\\\\pages\" -type f -name \"*.tsx\")",
+      "Bash(find \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)\\\\client\\\\src\\\\components\" -type f)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(''''\\\\n''''.join\\(sorted\\(d.get\\(''''dependencies'''',{}\\).keys\\(\\)\\)\\)\\)\")",
+      "Bash(ls \"C:\\\\Users\\\\arago\\\\Downloads\\\\aragon-pandora-box \\(1\\)/client/src/lib\")",
+      "Bash(npm install:*)"
+    ]
+  }
+}
