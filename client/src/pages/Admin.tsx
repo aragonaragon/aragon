@@ -10,7 +10,10 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 
-const ADMIN_PASSWORD = 'aragon2025';
+// كلمة مرور الأدمن تُقرأ من متغير البيئة VITE_ADMIN_PASSWORD (راجع .env.example).
+// ملاحظة أمنية: هذا تحقّق client-side، فالقيمة تظهر في حزمة JS النهائية.
+// للحماية الحقيقية استخدم Supabase Auth + سياسات RLS من جهة الخادم.
+const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD as string | undefined;
 const ADMIN_SESSION_KEY = 'apb_admin_session';
 
 // ─── رفع صورة (رابط + ملف) ───────────────────────────────────────────────────
@@ -152,7 +155,7 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === ADMIN_PASSWORD) {
+    if (ADMIN_PASSWORD && password === ADMIN_PASSWORD) {
       sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
       onLogin();
     } else {
